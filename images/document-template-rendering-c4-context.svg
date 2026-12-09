@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 770" width="1100" height="770" role="img" aria-labelledby="title desc">
+  <title id="title">System context (C4 level 1)</title>
+  <desc id="desc">The template rendering service and everything around it. Consuming services request PDFs through the internal API gateway, which validates their tokens with the identity provider and forwards the calls. The service loads templates from shared template storage, where template maintainers publish them, and exports telemetry to Honeycomb. Consumers pass PDFs that need signatures to the multi-party signing service; the two services never call each other.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f4f8"/>
+      <stop offset="1" stop-color="#e6eaf1"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4f6bff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#4f6bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ours" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f7ff"/>
+      <stop offset="1" stop-color="#eaefff"/>
+    </linearGradient>
+    <linearGradient id="oursStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f6bff"/>
+      <stop offset="1" stop-color="#9b5cff"/>
+    </linearGradient>
+    <linearGradient id="ext" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fbfcfe"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#0f172a" fill-opacity="0.08"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="shadow" x="-10%" y="-25%" width="120%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#1e293b" flood-opacity="0.08"/>
+    </filter>
+    <marker id="aAccent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6d84ff"/>
+    </marker>
+    <marker id="aMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a7b2c6"/>
+    </marker>
+    <style>
+      text { font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2.2px; fill: #4f6bff; }
+      .h1      { font-size: 21px; font-weight: 600; fill: #0f172a; }
+      .ttl     { font-size: 14px; font-weight: 600; fill: #111827; }
+      .ttlL    { font-size: 16px; font-weight: 600; fill: #0b1020; }
+      .typO    { font-size: 11px; fill: #6d7fe0; }
+      .typE    { font-size: 11px; fill: #94a3b8; }
+      .sub     { font-size: 11.5px; fill: #64748b; }
+      .subO    { font-size: 11.5px; fill: #4a58b8; }
+      .pill    { font-size: 11px; fill: #475569; }
+      .tech    { font-size: 10.5px; fill: #8a97ad; }
+      .legend  { font-size: 11.5px; fill: #64748b; }
+      .tag     { font-size: 12px; font-weight: 600; fill: #3546b3; }
+      .tagT    { font-size: 11px; fill: #6d7fe0; }
+      .nName   { font-size: 13px; font-weight: 600; fill: #334155; }
+      .nType   { font-size: 11px; fill: #8a97ad; }
+      .cardO   { fill: url(#ours); stroke: url(#oursStroke); stroke-width: 1.5; filter: url(#shadow); }
+      .cardE   { fill: url(#ext); stroke: #dde3ee; stroke-width: 1.2; filter: url(#shadow); }
+      .glowO   { fill: none; stroke: #6d8dff; stroke-width: 6; stroke-opacity: 0.22; }
+      .tileO   { fill: #4f6bff; fill-opacity: 0.12; }
+      .tileE   { fill: #0f172a; fill-opacity: 0.05; }
+      .icO     { fill: none; stroke: #4f6bff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .icE     { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .lnO     { fill: none; stroke: #6d84ff; stroke-width: 1.8; }
+      .lnE     { fill: none; stroke: #a7b2c6; stroke-width: 1.5; }
+      .pillBg  { fill: #ffffff; stroke: #d6dce8; stroke-width: 1; }
+      .tagBg   { fill: #ffffff; stroke: url(#oursStroke); stroke-width: 1.4; filter: url(#shadow); }
+      .frame   { fill: #ffffff; fill-opacity: 0.45; stroke: url(#oursStroke); stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .node    { fill: #ffffff; fill-opacity: 0.4; stroke: #a7b2c6; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="770" rx="22" fill="url(#bg)"/>
+  <rect width="1100" height="770" rx="22" fill="url(#dots)"/>
+  <ellipse cx="530" cy="430" rx="430" ry="280" fill="url(#halo)"/>
+  <text class="eyebrow" x="44" y="48">SYSTEM CONTEXT · C4 LEVEL 1</text>
+  <text class="h1" x="44" y="76">Word templates in, signable PDF/A out</text>
+  <circle cx="792.91" cy="56" r="5" fill="url(#oursStroke)"/>
+  <text class="legend" x="804.91" y="60">built in this project</text>
+  <circle cx="969.3199999999999" cy="56" r="5" fill="#c3ccdb"/>
+  <text class="legend" x="981.3199999999999" y="60">external</text>
+  <text class="legend" x="1060" y="80" text-anchor="end">arrows: purpose  [technology]</text>
+
+  <!-- relationships -->
+  <path class="lnE" d="M530 200 V288" marker-end="url(#aMuted)"/>
+  <path class="lnE" d="M380 335 H262" marker-end="url(#aMuted)"/>
+  <path class="lnE" d="M530 380 V458" marker-end="url(#aMuted)"/>
+  <path class="lnE" d="M680 150 H818" marker-end="url(#aMuted)"/>
+  <path class="lnO" d="M530 566 V648" marker-end="url(#aAccent)"/>
+  <path class="lnO" d="M380 520 H262" marker-end="url(#aAccent)"/>
+  <path class="lnE" d="M820 690 H682" marker-end="url(#aMuted)"/>
+
+  <!-- elements -->
+  <rect class="cardE" x="380" y="110" width="300" height="90" rx="12"/>
+  <rect class="tileE" x="394" y="126" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(402 134)"><rect x="1" y="5" width="10" height="10" rx="1.5"/><path d="M5 5 V1 H15 V11 H11"/></g>
+  <text class="ttl" x="438" y="140">Consuming services</text>
+  <text class="typE" x="438" y="157">[Software System]</text>
+  <text class="sub" x="438" y="175">Business flows that need documents</text>
+  <rect class="cardE" x="820" y="110" width="250" height="80" rx="12"/>
+  <rect class="tileE" x="834" y="126" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(842 134)"><path d="M3 1 H10 L13 4 V15 H3 Z"/><path d="M5.5 11 C7 9 8 12.5 10.5 10"/></g>
+  <text class="ttl" x="878" y="140">Multi-party signing service</text>
+  <text class="typE" x="878" y="157">[Software System]</text>
+  <text class="sub" x="878" y="175">Signs the generated PDFs</text>
+  <rect class="cardE" x="40" y="295" width="220" height="80" rx="12"/>
+  <rect class="tileE" x="54" y="311" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(62 319)"><path d="M8 1 L14 3.5 V8 C14 11.5 11 14 8 15 C5 14 2 11.5 2 8 V3.5 Z"/><path d="M5.5 8 L7.3 9.8 L10.8 6.3"/></g>
+  <text class="ttl" x="98" y="325">Identity provider</text>
+  <text class="typE" x="98" y="342">[Software System]</text>
+  <text class="sub" x="98" y="360">Service tokens</text>
+  <rect class="cardE" x="380" y="290" width="300" height="90" rx="12"/>
+  <rect class="tileE" x="394" y="306" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(402 314)"><path d="M8 1 L14 3.5 V8 C14 11.5 11 14 8 15 C5 14 2 11.5 2 8 V3.5 Z"/></g>
+  <text class="ttl" x="438" y="320">Internal API gateway</text>
+  <text class="typE" x="438" y="337">[Software System]</text>
+  <text class="sub" x="438" y="355">Authenticates every caller</text>
+  <rect class="glowO" x="380" y="460" width="300" height="106" rx="14" filter="url(#glow)"/>
+  <rect class="cardO" x="380" y="460" width="300" height="106" rx="14"/>
+  <rect class="tileO" x="394" y="476" width="32" height="32" rx="8"/>
+  <g class="icO" transform="translate(402 484)"><path d="M3 1 H10 L13 4 V15 H3 Z M10 1 V4 H13"/></g>
+  <text class="ttlL" x="438" y="490">Template rendering service</text>
+  <text class="typO" x="438" y="507">[Software System]</text>
+  <text class="subO" x="438" y="525">Fills Word templates, renders</text>
+  <text class="subO" x="438" y="540">PDF/A-2u; stateless</text>
+  <rect class="cardE" x="40" y="480" width="220" height="80" rx="12"/>
+  <rect class="tileE" x="54" y="496" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(62 504)"><path d="M1 8 H4 L6 3 L9 13 L11 8 H15"/></g>
+  <text class="ttl" x="98" y="510">Honeycomb</text>
+  <text class="typE" x="98" y="527">[Software System]</text>
+  <text class="sub" x="98" y="545">Traces, dashboard, alerts</text>
+  <rect class="cardE" x="380" y="650" width="300" height="80" rx="12"/>
+  <rect class="tileE" x="394" y="666" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(402 674)"><ellipse cx="8" cy="3.5" rx="6" ry="2.5"/><path d="M2 3.5 V12.5 C2 13.9 4.7 15 8 15 C11.3 15 14 13.9 14 12.5 V3.5 M2 8 C2 9.4 4.7 10.5 8 10.5 C11.3 10.5 14 9.4 14 8"/></g>
+  <text class="ttl" x="438" y="680">Template storage</text>
+  <text class="typE" x="438" y="697">[Software System]</text>
+  <text class="sub" x="438" y="715">Shared; versions per template</text>
+  <rect class="cardE" x="820" y="650" width="250" height="80" rx="12"/>
+  <rect class="tileE" x="834" y="666" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(842 674)"><circle cx="8" cy="5" r="3"/><path d="M2 15 C2 11 4.7 9.5 8 9.5 C11.3 9.5 14 11 14 15"/></g>
+  <text class="ttl" x="878" y="680">Template maintainers</text>
+  <text class="typE" x="878" y="697">[Person]</text>
+  <text class="sub" x="878" y="715">Author and version templates</text>
+
+  <!-- relationship labels -->
+  <rect class="pillBg" x="462" y="225" width="135" height="38" rx="9"/>
+  <text class="pill" x="530" y="242" text-anchor="middle">Request PDFs</text>
+  <text class="tech" x="530" y="256" text-anchor="middle">[HTTPS/JSON · OAuth]</text>
+  <rect class="pillBg" x="262" y="316" width="117" height="38" rx="9"/>
+  <text class="pill" x="321" y="333" text-anchor="middle">Validates tokens</text>
+  <text class="tech" x="321" y="347" text-anchor="middle">[OAuth 2]</text>
+  <rect class="pillBg" x="436" y="400" width="188" height="38" rx="9"/>
+  <text class="pill" x="530" y="417" text-anchor="middle">Forwards authenticated calls</text>
+  <text class="tech" x="530" y="431" text-anchor="middle">[HTTPS]</text>
+  <rect class="pillBg" x="688" y="131" width="123" height="38" rx="9"/>
+  <text class="pill" x="749" y="148" text-anchor="middle">Pass PDFs to sign</text>
+  <text class="tech" x="749" y="162" text-anchor="middle">[HTTPS]</text>
+  <rect class="pillBg" x="471" y="588" width="118" height="38" rx="9"/>
+  <text class="pill" x="530" y="605" text-anchor="middle">Loads templates</text>
+  <text class="tech" x="530" y="619" text-anchor="middle">[Azure Files SDK]</text>
+  <rect class="pillBg" x="260" y="501" width="123" height="38" rx="9"/>
+  <text class="pill" x="321" y="518" text-anchor="middle">Exports telemetry</text>
+  <text class="tech" x="321" y="532" text-anchor="middle">[OTLP]</text>
+  <rect class="pillBg" x="666" y="671" width="170" height="38" rx="9"/>
+  <text class="pill" x="751" y="688" text-anchor="middle">Publish template versions</text>
+  <text class="tech" x="751" y="702" text-anchor="middle">[Azure Files]</text>
+</svg>

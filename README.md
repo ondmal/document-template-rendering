@@ -61,7 +61,27 @@ template itself; either way the service streams the PDF back. Documents
 that need signatures then go from the consumer to the signing service — the two
 services never call each other.
 
-![System context: consuming services call the internal API gateway, which authenticates them and forwards to the template rendering service; the service reads templates from shared template storage, where template maintainers publish them, and sends telemetry to Honeycomb; consumers pass the PDFs to the signing service](images/document-template-rendering-system-context.svg)
+![System context (C4 level 1): consuming services request PDFs through the internal API gateway, which validates their tokens with the identity provider and forwards the calls to the template rendering service; the service loads templates from shared template storage, where template maintainers publish them, and exports telemetry to Honeycomb; consumers pass PDFs that need signatures to the multi-party signing service](images/document-template-rendering-c4-context.svg)
+
+---
+
+## Components
+
+The service is a single container — the WebApi host — so the view zooms from
+the context straight to its components; a container diagram would repeat the
+context. Telemetry to Honeycomb is not drawn.
+
+![Components of the WebApi host (C4 level 3): consuming services call the endpoints through the API gateway; the endpoints run the generation pipeline, which applies the document features; both sit in the Application layer, which references no rendering library and calls the Infrastructure components through ports: the template loader with its per-pod cache, the rendering engine on GemBox.Document, the signature fields on PdfSharp and PdfPig, and the barcode renderer; the template loader reads shared template storage on a cache miss](images/document-template-rendering-c4-component.svg)
+
+**One host, one slice per endpoint.** The WebApi host — also the composition
+root — exposes two generation endpoints, by template name or with the template
+sent inline, plus a per-pod cache clear and health probes.
+
+**Two layers under it.** **Application** holds the ports, the slices' handlers
+and validators, a thin domain of value objects, and the document features with
+the engine's contracts; it references no rendering library. **Infrastructure**
+implements the ports on GemBox.Document, PdfSharp and PdfPig and the storage
+SDK; dependencies point to Application.
 
 ---
 
@@ -193,22 +213,6 @@ route that bypassed the gateway would bypass authentication — and authorisatio
 is coarse: any admitted consumer may call any endpoint. Acceptable for an
 internal service whose callers are a handful of known systems and whose only
 data is the templates they already own.
-
----
-
-## Component view
-
-![Component view: consuming services call the WebApi host through the internal API gateway; the WebApi host is the composition root with one vertical slice per endpoint over Application and Infrastructure; Application holds ports, handlers, a thin domain and the document features, and references no rendering library; Infrastructure implements the ports with template loaders, a per-pod cache, the GemBox rendering engine, signature fields and a barcode renderer; it reads shared template storage, and the service exports telemetry to Honeycomb](images/document-template-rendering-component-view.svg)
-
-**One host, one slice per endpoint.** The WebApi host — also the composition
-root — exposes two generation endpoints, by template name or with the template
-sent inline, plus a per-pod cache clear and health probes.
-
-**Two layers under it.** **Application** holds the ports, the slices' handlers
-and validators, a thin domain of value objects, and the document features with
-the engine's contracts; it references no rendering library. **Infrastructure**
-implements the ports on GemBox.Document, PdfSharp and PdfPig and the storage
-SDK; dependencies point to Application.
 
 ---
 

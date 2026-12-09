@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1050" width="1100" height="1050" role="img" aria-labelledby="title desc">
+  <title id="title">Components of the WebApi host (C4 level 3)</title>
+  <desc id="desc">The service is one container, the WebApi host, so the view zooms straight to its components. Consuming services call the endpoints through the API gateway. The endpoints run the generation pipeline, which applies the document features. Both are in the Application layer, which references no rendering library and calls the Infrastructure components through ports: the template loader with its per-pod cache, the rendering engine on GemBox.Document, the signature fields on PdfSharp and PdfPig, and the barcode renderer. The template loader reads templates from shared template storage on a cache miss.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f4f8"/>
+      <stop offset="1" stop-color="#e6eaf1"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4f6bff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#4f6bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ours" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f7ff"/>
+      <stop offset="1" stop-color="#eaefff"/>
+    </linearGradient>
+    <linearGradient id="oursStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f6bff"/>
+      <stop offset="1" stop-color="#9b5cff"/>
+    </linearGradient>
+    <linearGradient id="ext" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fbfcfe"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#0f172a" fill-opacity="0.08"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="shadow" x="-10%" y="-25%" width="120%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#1e293b" flood-opacity="0.08"/>
+    </filter>
+    <marker id="aAccent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6d84ff"/>
+    </marker>
+    <marker id="aMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a7b2c6"/>
+    </marker>
+    <style>
+      text { font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2.2px; fill: #4f6bff; }
+      .h1      { font-size: 21px; font-weight: 600; fill: #0f172a; }
+      .ttl     { font-size: 14px; font-weight: 600; fill: #111827; }
+      .ttlL    { font-size: 16px; font-weight: 600; fill: #0b1020; }
+      .typO    { font-size: 11px; fill: #6d7fe0; }
+      .typE    { font-size: 11px; fill: #94a3b8; }
+      .sub     { font-size: 11.5px; fill: #64748b; }
+      .subO    { font-size: 11.5px; fill: #4a58b8; }
+      .pill    { font-size: 11px; fill: #475569; }
+      .tech    { font-size: 10.5px; fill: #8a97ad; }
+      .legend  { font-size: 11.5px; fill: #64748b; }
+      .tag     { font-size: 12px; font-weight: 600; fill: #3546b3; }
+      .tagT    { font-size: 11px; fill: #6d7fe0; }
+      .nName   { font-size: 13px; font-weight: 600; fill: #334155; }
+      .nType   { font-size: 11px; fill: #8a97ad; }
+      .cardO   { fill: url(#ours); stroke: url(#oursStroke); stroke-width: 1.5; filter: url(#shadow); }
+      .cardE   { fill: url(#ext); stroke: #dde3ee; stroke-width: 1.2; filter: url(#shadow); }
+      .glowO   { fill: none; stroke: #6d8dff; stroke-width: 6; stroke-opacity: 0.22; }
+      .tileO   { fill: #4f6bff; fill-opacity: 0.12; }
+      .tileE   { fill: #0f172a; fill-opacity: 0.05; }
+      .icO     { fill: none; stroke: #4f6bff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .icE     { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .lnO     { fill: none; stroke: #6d84ff; stroke-width: 1.8; }
+      .lnE     { fill: none; stroke: #a7b2c6; stroke-width: 1.5; }
+      .pillBg  { fill: #ffffff; stroke: #d6dce8; stroke-width: 1; }
+      .tagBg   { fill: #ffffff; stroke: url(#oursStroke); stroke-width: 1.4; filter: url(#shadow); }
+      .frame   { fill: #ffffff; fill-opacity: 0.45; stroke: url(#oursStroke); stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .node    { fill: #ffffff; fill-opacity: 0.4; stroke: #a7b2c6; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="1050" rx="22" fill="url(#bg)"/>
+  <rect width="1100" height="1050" rx="22" fill="url(#dots)"/>
+  <ellipse cx="550" cy="560" rx="480" ry="360" fill="url(#halo)"/>
+  <text class="eyebrow" x="44" y="48">COMPONENTS · C4 LEVEL 3</text>
+  <text class="h1" x="44" y="76">One host, a slice per endpoint, the rendering library behind ports</text>
+  <circle cx="792.91" cy="56" r="5" fill="url(#oursStroke)"/>
+  <text class="legend" x="804.91" y="60">built in this project</text>
+  <circle cx="969.3199999999999" cy="56" r="5" fill="#c3ccdb"/>
+  <text class="legend" x="981.3199999999999" y="60">external</text>
+  <text class="legend" x="1060" y="80" text-anchor="end">arrows: purpose  [technology]</text>
+  <rect class="frame" x="40" y="240" width="1020" height="650" rx="18"/>
+  <rect x="70" y="430" width="960" height="160" rx="14" fill="#ffffff" fill-opacity="0.5" stroke="#c3cdfa" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="1014" y="450" text-anchor="end" style="font-size:10.5px;font-weight:700;letter-spacing:1.8px;fill:#7c8aa5">APPLICATION · REFERENCES NO RENDERING LIBRARY</text>
+  <rect x="70" y="640" width="960" height="210" rx="14" fill="#ffffff" fill-opacity="0.5" stroke="#c3cdfa" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="1014" y="838" text-anchor="end" style="font-size:10.5px;font-weight:700;letter-spacing:1.8px;fill:#7c8aa5">INFRASTRUCTURE · IMPLEMENTS THE PORTS</text>
+
+  <!-- relationships -->
+  <path class="lnE" d="M550 190 V288" marker-end="url(#aMuted)"/>
+  <path class="lnO" d="M420 384 V468" marker-end="url(#aAccent)"/>
+  <path class="lnO" d="M450 517 H598" marker-end="url(#aAccent)"/>
+  <path class="lnO" d="M310 564 V615 M750 564 V615 M190 615 H910"/>
+  <path class="lnO" d="M190 615 V688" marker-end="url(#aAccent)"/>
+  <path class="lnO" d="M432 615 V688" marker-end="url(#aAccent)"/>
+  <path class="lnO" d="M680 615 V688" marker-end="url(#aAccent)"/>
+  <path class="lnO" d="M910 615 V688" marker-end="url(#aAccent)"/>
+  <path class="lnO" d="M190 782 V948" marker-end="url(#aAccent)"/>
+
+  <!-- elements -->
+  <rect class="tagBg" x="692" y="227" width="337" height="26" rx="13"/>
+  <text x="860" y="244" text-anchor="middle"><tspan class="tag">WebApi host</tspan><tspan class="tagT">  [Container: ASP.NET Core minimal APIs]</tspan></text>
+  <rect class="cardE" x="400" y="100" width="300" height="90" rx="12"/>
+  <rect class="tileE" x="414" y="116" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(422 124)"><rect x="1" y="5" width="10" height="10" rx="1.5"/><path d="M5 5 V1 H15 V11 H11"/></g>
+  <text class="ttl" x="458" y="130">Consuming services</text>
+  <text class="typE" x="458" y="147">[Software System]</text>
+  <text class="sub" x="458" y="165">Through the internal API gateway</text>
+  <rect class="cardO" x="340" y="290" width="360" height="94" rx="12"/>
+  <rect class="tileO" x="354" y="306" width="32" height="32" rx="8"/>
+  <g class="icO" transform="translate(362 314)"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8 H14.5 M8 1.5 C5.5 4 5.5 12 8 14.5 C10.5 12 10.5 4 8 1.5"/></g>
+  <text class="ttl" x="398" y="320">Endpoints</text>
+  <text class="typO" x="398" y="337">[Component: minimal API slices]</text>
+  <text class="subO" x="398" y="355">Generate by name or inline; cache clear</text>
+  <text class="subO" x="398" y="370">per pod; health probes</text>
+  <rect class="cardO" x="170" y="470" width="280" height="94" rx="12"/>
+  <rect class="tileO" x="184" y="486" width="32" height="32" rx="8"/>
+  <g class="icO" transform="translate(192 494)"><path d="M9.5 1 L3 9 H8 L6.5 15 L13 7 H8 Z"/></g>
+  <text class="ttl" x="228" y="500">Generation pipeline</text>
+  <text class="typO" x="228" y="517">[Component: handlers, thin domain]</text>
+  <text class="subO" x="228" y="535">Resolve, load, fill, render,</text>
+  <text class="subO" x="228" y="550">add signature fields, stream</text>
+  <rect class="cardO" x="600" y="470" width="300" height="94" rx="12"/>
+  <rect class="tileO" x="614" y="486" width="32" height="32" rx="8"/>
+  <g class="icO" transform="translate(622 494)"><path d="M2 14 L3 10.5 L11 2.5 L13.5 5 L5.5 13 Z"/><path d="M9.5 4 L12 6.5"/></g>
+  <text class="ttl" x="658" y="500">Document features</text>
+  <text class="typO" x="658" y="517">[Component: feature engine]</text>
+  <text class="subO" x="658" y="535">Loops, barcodes, signature fields,</text>
+  <text class="subO" x="658" y="550">fix-ups, legacy quirks (opt-in)</text>
+  <rect class="cardO" x="85" y="690" width="215" height="92" rx="12"/>
+  <rect class="tileO" x="99" y="706" width="32" height="32" rx="8"/>
+  <g class="icO" transform="translate(107 714)"><path d="M3 1 H10 L13 4 V15 H3 Z M10 1 V4 H13"/></g>
+  <text class="ttl" x="143" y="720">Template loader</text>
+  <text class="typO" x="143" y="737">[Component: storage SDK]</text>
+  <text class="subO" x="143" y="755">Version and language;</text>
+  <text class="subO" x="143" y="770">per-pod cache</text>
+  <rect class="cardO" x="310" y="690" width="245" height="92" rx="12"/>
+  <rect class="tileO" x="324" y="706" width="32" height="32" rx="8"/>
+  <g class="icO" transform="translate(332 714)"><path d="M3 1 H10 L13 4 V15 H3 Z"/><path d="M5.5 11 C7 9 8 12.5 10.5 10"/></g>
+  <text class="ttl" x="368" y="720">Rendering engine</text>
+  <text class="typO" x="368" y="737">[Component: GemBox.Document]</text>
+  <text class="subO" x="368" y="755">Word to PDF/A-2u,</text>
+  <text class="subO" x="368" y="770">PDF 2.0</text>
+  <rect class="cardO" x="570" y="690" width="220" height="92" rx="12"/>
+  <rect class="tileO" x="584" y="706" width="32" height="32" rx="8"/>
+  <g class="icO" transform="translate(592 714)"><path d="M2 14 L3 10.5 L11 2.5 L13.5 5 L5.5 13 Z"/><path d="M9.5 4 L12 6.5"/></g>
+  <text class="ttl" x="628" y="720">Signature fields</text>
+  <text class="typO" x="628" y="737">[Component: PdfSharp, PdfPig]</text>
+  <text class="subO" x="628" y="755">Empty fields for</text>
+  <text class="subO" x="628" y="770">each signatory</text>
+  <rect class="cardO" x="805" y="690" width="215" height="92" rx="12"/>
+  <rect class="tileO" x="819" y="706" width="32" height="32" rx="8"/>
+  <g class="icO" transform="translate(827 714)"><rect x="1" y="2" width="14" height="3.5" rx="1"/><rect x="1" y="6.5" width="14" height="3.5" rx="1"/><rect x="1" y="11" width="14" height="3.5" rx="1"/></g>
+  <text class="ttl" x="863" y="720">Barcode renderer</text>
+  <text class="typO" x="863" y="737">[Component: barcode library]</text>
+  <text class="subO" x="863" y="755">Draws into placeholder</text>
+  <text class="subO" x="863" y="770">pictures</text>
+  <rect class="cardE" x="70" y="950" width="240" height="80" rx="12"/>
+  <rect class="tileE" x="84" y="966" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(92 974)"><ellipse cx="8" cy="3.5" rx="6" ry="2.5"/><path d="M2 3.5 V12.5 C2 13.9 4.7 15 8 15 C11.3 15 14 13.9 14 12.5 V3.5 M2 8 C2 9.4 4.7 10.5 8 10.5 C11.3 10.5 14 9.4 14 8"/></g>
+  <text class="ttl" x="128" y="980">Template storage</text>
+  <text class="typE" x="128" y="997">[Software System]</text>
+  <text class="sub" x="128" y="1015">Azure Files, shared</text>
+
+  <!-- relationship labels -->
+  <rect class="pillBg" x="454" y="217" width="192" height="38" rx="9"/>
+  <text class="pill" x="550" y="234" text-anchor="middle">Requests a PDF</text>
+  <text class="tech" x="550" y="248" text-anchor="middle">[HTTPS/JSON · via API gateway]</text>
+  <rect class="pillBg" x="361" y="399" width="117" height="38" rx="9"/>
+  <text class="pill" x="420" y="416" text-anchor="middle">Runs the request</text>
+  <text class="tech" x="420" y="430" text-anchor="middle">[in-process]</text>
+  <rect class="pillBg" x="459" y="498" width="130" height="38" rx="9"/>
+  <text class="pill" x="524" y="515" text-anchor="middle">Applies</text>
+  <text class="tech" x="524" y="529" text-anchor="middle">[feature contracts]</text>
+  <rect class="pillBg" x="74" y="881" width="232" height="38" rx="9"/>
+  <text class="pill" x="190" y="898" text-anchor="middle">Reads templates on a cache miss</text>
+  <text class="tech" x="190" y="912" text-anchor="middle">[Azure Files SDK · workload identity]</text>
+  <rect class="pillBg" x="466" y="596" width="129" height="38" rx="9"/>
+  <text class="pill" x="530" y="613" text-anchor="middle">Call through ports</text>
+  <text class="tech" x="530" y="627" text-anchor="middle">[interfaces]</text>
+</svg>
