@@ -55,7 +55,7 @@ core.
 ## System context
 
 Consuming services call the service through the internal API gateway, which
-authenticates them. A request names a template, which the service reads from
+authenticates them against the identity provider. A request names a template, which the service reads from
 shared template storage, where template maintainers publish it — or carries the
 template itself; either way the service streams the PDF back. Documents
 that need signatures then go from the consumer to the signing service — the two
@@ -71,7 +71,7 @@ The service is a single container — the WebApi host — so the view zooms from
 the context straight to its components; a container diagram would repeat the
 context. Telemetry to Honeycomb is not drawn.
 
-![Components of the WebApi host (C4 level 3): consuming services call the endpoints through the API gateway; the endpoints run the generation pipeline, which applies the document features; both sit in the Application layer, which references no rendering library and calls the Infrastructure components through ports: the template loader with its per-pod cache, the rendering engine on GemBox.Document, the signature fields on PdfSharp and PdfPig, and the barcode renderer; the template loader reads shared template storage on a cache miss](images/document-template-rendering-c4-component.svg)
+![Components of the WebApi host (C4 level 3): consuming services call the endpoints through the API gateway; the endpoints run the generation pipeline, which applies the document features; the pipeline and the features sit in the Application layer, which references no rendering library and calls the Infrastructure components through ports: the template loader with its per-pod cache, the rendering engine on GemBox.Document, the signature fields on PdfSharp and PdfPig, and the barcode renderer; the template loader reads shared template storage on a cache miss](images/document-template-rendering-c4-component.svg)
 
 **One host, one slice per endpoint.** The WebApi host — also the composition
 root — exposes two generation endpoints, by template name or with the template

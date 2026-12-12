@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1050" width="1100" height="1050" role="img" aria-labelledby="title desc">
   <title id="title">Components of the WebApi host (C4 level 3)</title>
-  <desc id="desc">The service is one container, the WebApi host, so the view zooms straight to its components. Consuming services call the endpoints through the API gateway. The endpoints run the generation pipeline, which applies the document features. Both are in the Application layer, which references no rendering library and calls the Infrastructure components through ports: the template loader with its per-pod cache, the rendering engine on GemBox.Document, the signature fields on PdfSharp and PdfPig, and the barcode renderer. The template loader reads templates from shared template storage on a cache miss.</desc>
+  <desc id="desc">The service is one container, the WebApi host, so the view zooms straight to its components. Consuming services call the endpoints through the API gateway. The endpoints run the generation pipeline, which applies the document features. The pipeline and the features are in the Application layer, which references no rendering library and calls the Infrastructure components through ports: the template loader with its per-pod cache, the rendering engine on GemBox.Document, the signature fields on PdfSharp and PdfPig, and the barcode renderer. The template loader reads templates from shared template storage on a cache miss.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f2f4f8"/>
@@ -132,7 +132,7 @@
   <g class="icO" transform="translate(107 714)"><path d="M3 1 H10 L13 4 V15 H3 Z M10 1 V4 H13"/></g>
   <text class="ttl" x="143" y="720">Template loader</text>
   <text class="typO" x="143" y="737">[Component: storage SDK]</text>
-  <text class="subO" x="143" y="755">Version and language;</text>
+  <text class="subO" x="143" y="755">Version and locale;</text>
   <text class="subO" x="143" y="770">per-pod cache</text>
   <rect class="cardO" x="310" y="690" width="245" height="92" rx="12"/>
   <rect class="tileO" x="324" y="706" width="32" height="32" rx="8"/>

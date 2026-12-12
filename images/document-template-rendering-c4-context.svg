@@ -83,11 +83,11 @@
 
   <!-- relationships -->
   <path class="lnE" d="M530 200 V288" marker-end="url(#aMuted)"/>
-  <path class="lnE" d="M380 335 H262" marker-end="url(#aMuted)"/>
+  <path class="lnE" d="M380 335 H242" marker-end="url(#aMuted)"/>
   <path class="lnE" d="M530 380 V458" marker-end="url(#aMuted)"/>
   <path class="lnE" d="M680 150 H818" marker-end="url(#aMuted)"/>
   <path class="lnO" d="M530 566 V648" marker-end="url(#aAccent)"/>
-  <path class="lnO" d="M380 520 H262" marker-end="url(#aAccent)"/>
+  <path class="lnO" d="M380 520 H242" marker-end="url(#aAccent)"/>
   <path class="lnE" d="M820 690 H682" marker-end="url(#aMuted)"/>
 
   <!-- elements -->
@@ -103,12 +103,12 @@
   <text class="ttl" x="878" y="140">Multi-party signing service</text>
   <text class="typE" x="878" y="157">[Software System]</text>
   <text class="sub" x="878" y="175">Signs the generated PDFs</text>
-  <rect class="cardE" x="40" y="295" width="220" height="80" rx="12"/>
-  <rect class="tileE" x="54" y="311" width="32" height="32" rx="8"/>
-  <g class="icE" transform="translate(62 319)"><path d="M8 1 L14 3.5 V8 C14 11.5 11 14 8 15 C5 14 2 11.5 2 8 V3.5 Z"/><path d="M5.5 8 L7.3 9.8 L10.8 6.3"/></g>
-  <text class="ttl" x="98" y="325">Identity provider</text>
-  <text class="typE" x="98" y="342">[Software System]</text>
-  <text class="sub" x="98" y="360">Service tokens</text>
+  <rect class="cardE" x="30" y="295" width="210" height="80" rx="12"/>
+  <rect class="tileE" x="44" y="311" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(52 319)"><path d="M8 1 L14 3.5 V8 C14 11.5 11 14 8 15 C5 14 2 11.5 2 8 V3.5 Z"/><path d="M5.5 8 L7.3 9.8 L10.8 6.3"/></g>
+  <text class="ttl" x="88" y="325">Identity provider</text>
+  <text class="typE" x="88" y="342">[Software System]</text>
+  <text class="sub" x="88" y="360">Service tokens</text>
   <rect class="cardE" x="380" y="290" width="300" height="90" rx="12"/>
   <rect class="tileE" x="394" y="306" width="32" height="32" rx="8"/>
   <g class="icE" transform="translate(402 314)"><path d="M8 1 L14 3.5 V8 C14 11.5 11 14 8 15 C5 14 2 11.5 2 8 V3.5 Z"/></g>
@@ -123,12 +123,12 @@
   <text class="typO" x="438" y="507">[Software System]</text>
   <text class="subO" x="438" y="525">Fills Word templates, renders</text>
   <text class="subO" x="438" y="540">PDF/A-2u; stateless</text>
-  <rect class="cardE" x="40" y="480" width="220" height="80" rx="12"/>
-  <rect class="tileE" x="54" y="496" width="32" height="32" rx="8"/>
-  <g class="icE" transform="translate(62 504)"><path d="M1 8 H4 L6 3 L9 13 L11 8 H15"/></g>
-  <text class="ttl" x="98" y="510">Honeycomb</text>
-  <text class="typE" x="98" y="527">[Software System]</text>
-  <text class="sub" x="98" y="545">Traces, dashboard, alerts</text>
+  <rect class="cardE" x="30" y="480" width="210" height="80" rx="12"/>
+  <rect class="tileE" x="44" y="496" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(52 504)"><path d="M1 8 H4 L6 3 L9 13 L11 8 H15"/></g>
+  <text class="ttl" x="88" y="510">Honeycomb</text>
+  <text class="typE" x="88" y="527">[Software System]</text>
+  <text class="sub" x="88" y="545">Traces, alerts</text>
   <rect class="cardE" x="380" y="650" width="300" height="80" rx="12"/>
   <rect class="tileE" x="394" y="666" width="32" height="32" rx="8"/>
   <g class="icE" transform="translate(402 674)"><ellipse cx="8" cy="3.5" rx="6" ry="2.5"/><path d="M2 3.5 V12.5 C2 13.9 4.7 15 8 15 C11.3 15 14 13.9 14 12.5 V3.5 M2 8 C2 9.4 4.7 10.5 8 10.5 C11.3 10.5 14 9.4 14 8"/></g>
@@ -146,22 +146,22 @@
   <rect class="pillBg" x="462" y="225" width="135" height="38" rx="9"/>
   <text class="pill" x="530" y="242" text-anchor="middle">Request PDFs</text>
   <text class="tech" x="530" y="256" text-anchor="middle">[HTTPS/JSON · OAuth]</text>
-  <rect class="pillBg" x="262" y="316" width="117" height="38" rx="9"/>
-  <text class="pill" x="321" y="333" text-anchor="middle">Validates tokens</text>
-  <text class="tech" x="321" y="347" text-anchor="middle">[OAuth 2]</text>
+  <rect class="pillBg" x="252" y="288" width="117" height="38" rx="9"/>
+  <text class="pill" x="311" y="305" text-anchor="middle">Validates tokens</text>
+  <text class="tech" x="311" y="319" text-anchor="middle">[OAuth 2]</text>
   <rect class="pillBg" x="436" y="400" width="188" height="38" rx="9"/>
   <text class="pill" x="530" y="417" text-anchor="middle">Forwards authenticated calls</text>
   <text class="tech" x="530" y="431" text-anchor="middle">[HTTPS]</text>
-  <rect class="pillBg" x="688" y="131" width="123" height="38" rx="9"/>
-  <text class="pill" x="749" y="148" text-anchor="middle">Pass PDFs to sign</text>
-  <text class="tech" x="749" y="162" text-anchor="middle">[HTTPS]</text>
+  <rect class="pillBg" x="688" y="103" width="123" height="38" rx="9"/>
+  <text class="pill" x="749" y="120" text-anchor="middle">Pass PDFs to sign</text>
+  <text class="tech" x="749" y="134" text-anchor="middle">[HTTPS]</text>
   <rect class="pillBg" x="471" y="588" width="118" height="38" rx="9"/>
   <text class="pill" x="530" y="605" text-anchor="middle">Loads templates</text>
   <text class="tech" x="530" y="619" text-anchor="middle">[Azure Files SDK]</text>
-  <rect class="pillBg" x="260" y="501" width="123" height="38" rx="9"/>
-  <text class="pill" x="321" y="518" text-anchor="middle">Exports telemetry</text>
-  <text class="tech" x="321" y="532" text-anchor="middle">[OTLP]</text>
-  <rect class="pillBg" x="666" y="671" width="170" height="38" rx="9"/>
-  <text class="pill" x="751" y="688" text-anchor="middle">Publish template versions</text>
-  <text class="tech" x="751" y="702" text-anchor="middle">[Azure Files]</text>
+  <rect class="pillBg" x="250" y="529" width="123" height="38" rx="9"/>
+  <text class="pill" x="311" y="546" text-anchor="middle">Exports telemetry</text>
+  <text class="tech" x="311" y="560" text-anchor="middle">[OTLP]</text>
+  <rect class="pillBg" x="690" y="643" width="123" height="38" rx="9"/>
+  <text class="pill" x="751" y="660" text-anchor="middle">Publish templates</text>
+  <text class="tech" x="751" y="674" text-anchor="middle">[Azure Files]</text>
 </svg>
